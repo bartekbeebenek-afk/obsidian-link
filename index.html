@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Otwieram w Obsidianie…</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:2rem auto;max-width:28rem;padding:0 1rem;color:#222}
+h1{font-size:1.1rem;font-weight:500}
+a.b{display:inline-block;padding:.8rem 1.2rem;background:#7c3aed;color:#fff;border-radius:8px;text-decoration:none}
+small{color:#666}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}small{color:#aaa}}
+</style>
+<h1 id="n">STRADA</h1>
+<p><a class="b" id="go" href="#">Otworz w Obsidianie</a></p>
+<p><small>Sejf na tym urzadzeniu: <b id="v"></b> &middot; <a href="#" id="ch">zmien</a></small></p>
+<script>
+const q = new URLSearchParams(location.search), f = q.get('f') || '';
+let v = null;
+try { v = localStorage.getItem('vault'); } catch (e) {}
+v = v || q.get('v') || 'strada-wiki';
+function url() { return 'obsidian://open?vault=' + encodeURIComponent(v) + (f ? '&file=' + encodeURIComponent(f) : ''); }
+function draw() {
+  document.getElementById('v').textContent = v;
+  document.getElementById('go').href = url();
+  document.getElementById('n').textContent = f ? f.split('/').join(' › ') : 'STRADA';
+}
+draw();
+document.getElementById('ch').onclick = function (e) {
+  e.preventDefault();
+  const n = prompt('Nazwa sejfu w Obsidianie na tym urzadzeniu:', v);
+  if (n && n.trim()) { v = n.trim(); try { localStorage.setItem('vault', v); } catch (e) {} draw(); location.href = url(); }
+};
+if (f) location.href = url();
+</script>
+</html>
